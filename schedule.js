@@ -17,7 +17,7 @@ const matches = [
   ['11-21','12:50','11:50','熱血閃電紅',2,'13','乙A'],
   ['11-28','13:00','12:00','TAIPEI PLAYONE',2,'37','乙A'],
   ['12-05','16:10','15:10','樂活龍',2,'67','乙A'],
-  ['12-06','09:30','08:30','銀河射手俱樂部',2,'73','乙A'],
+  ['12-06',null,null,'銀河射手俱樂部',2,'73','乙A',null,'已取消'],
   ['12-12','12:10','11:10','LS 紅獅',2,'82','乙B'],
 ].map(([date,time,meet,opponent,league,round,field,jersey,status],index) => ({
   date,time,meet,opponent,league,round,field,jersey,status,index,
@@ -66,7 +66,7 @@ function renderVictoryRecord(now) {
   document.getElementById('victory-points').textContent = pending ? '—' : wins * 3 + draws;
 }
 function nextMatch(now) {
-  return matches.filter(m => m.status !== '預留' && (m.kickoff !== null ? m.kickoff > now : Date.parse(`${m.date}T23:59:59+08:00`) > now)).sort((a,b) => (a.kickoff ?? Date.parse(`${a.date}T00:00:00+08:00`))-(b.kickoff ?? Date.parse(`${b.date}T00:00:00+08:00`)))[0];
+  return matches.filter(m => m.status !== '預留' && m.status !== '已取消' && (m.kickoff !== null ? m.kickoff > now : Date.parse(`${m.date}T23:59:59+08:00`) > now)).sort((a,b) => (a.kickoff ?? Date.parse(`${a.date}T00:00:00+08:00`))-(b.kickoff ?? Date.parse(`${b.date}T00:00:00+08:00`)))[0];
 }
 let displayedIndex;
 function refreshSchedule() {
@@ -77,7 +77,8 @@ function refreshSchedule() {
   if (displayedIndex === key) return;
   displayedIndex = key;
   document.querySelectorAll('.game').forEach((row,index) => {
-    row.classList.toggle('past', matches[index].kickoff !== null && matches[index].kickoff <= now);
+    const match = matches[index];
+    row.classList.toggle('past', match.status === '已取消' || (match.kickoff !== null && match.kickoff <= now));
     row.classList.toggle('today', index === next?.index);
   });
   const panel = document.querySelector('.next');
