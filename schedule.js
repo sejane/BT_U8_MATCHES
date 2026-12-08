@@ -33,7 +33,8 @@ const newTaipeiScores = {
 // Enter confirmed results as [BT SPIRIT goals, opponent goals].
 const victoryScores = {
   '10-04': [3,1],
-  '10-25': [13,0]
+  '10-25': [13,0],
+  '12-06': [8,1]
 };
 function renderRecord(scoreMap, summaryId, pointsId, selector, leagueId) {
   const scores = Object.values(scoreMap);
