@@ -18,7 +18,7 @@ const matches = [
   ['11-28','13:00','12:00','TAIPEI PLAYONE',2,'37','乙A'],
   ['12-05','16:10','15:10','樂活龍',2,'67','乙A'],
   ['12-06',null,null,'銀河射手俱樂部',2,'73','乙A',null,'已取消'],
-  ['12-12','12:10','11:10','LS 紅獅',2,'82','乙B'],
+  ['12-12','12:10','11:10','LS 紅獅',2,'82','乙B','穿藍、帶紅'],
 ].map(([date,time,meet,opponent,league,round,field,jersey,status],index) => ({
   date,time,meet,opponent,league,round,field,jersey,status,index,
   kickoff: time ? Date.parse(`${date.length === 5 ? '2026-' : ''}${date}T${time}:00+08:00`) : null
